@@ -22,20 +22,24 @@ export default function MasukPage() {
     setError(null);
     setLoading(true);
 
-    const res = await signIn.email({
-      email: email.trim(),
-      password,
-    });
+    try {
+      const res = await signIn.email({
+        email: email.trim(),
+        password,
+      });
 
-    setLoading(false);
+      if (res.error) {
+        setError("Email atau kata sandi salah. Silakan periksa kembali.");
+        return;
+      }
 
-    if (res.error) {
-      setError("Email atau kata sandi salah. Silakan periksa kembali.");
-      return;
+      router.push("/");
+      router.refresh();
+    } catch {
+      setError("Gagal terhubung ke server autentikasi. Silakan coba lagi.");
+    } finally {
+      setLoading(false);
     }
-
-    router.push("/");
-    router.refresh();
   };
 
   const handleQuickDemoLogin = async (
@@ -46,19 +50,25 @@ export default function MasukPage() {
   ) => {
     setError(null);
     setDemoLoading(role);
-    const res = await signIn.email({
-      email: demoEmail,
-      password: demoPass,
-    });
-    setDemoLoading(null);
 
-    if (res.error) {
-      setError("Gagal masuk dengan akun demo. Pastikan seed database aktif.");
-      return;
+    try {
+      const res = await signIn.email({
+        email: demoEmail,
+        password: demoPass,
+      });
+
+      if (res.error) {
+        setError("Gagal masuk dengan akun demo. Pastikan seed database aktif.");
+        return;
+      }
+
+      router.push(redirectTo);
+      router.refresh();
+    } catch {
+      setError("Gagal terhubung ke server autentikasi. Silakan coba lagi.");
+    } finally {
+      setDemoLoading(null);
     }
-
-    router.push(redirectTo);
-    router.refresh();
   };
 
   return (
