@@ -21,9 +21,9 @@ export async function GET(req: NextRequest) {
 
     if (q) {
       where.OR = [
-        { name: { contains: q } },
-        { description: { contains: q } },
-        { category: { name: { contains: q } } },
+        { name: { contains: q, mode: "insensitive" } },
+        { description: { contains: q, mode: "insensitive" } },
+        { category: { name: { contains: q, mode: "insensitive" } } },
       ];
     }
 
