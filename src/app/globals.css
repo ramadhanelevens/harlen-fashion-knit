@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #FFFBF8;
+  --bg-blush: #FBF1F3;
+  --brand-rose: #C97B8D;
+  --brand-rose-hover: #B26375;
+  --surface-ballet: #F3D8DF;
+  --border-oatmeal: #EAE0D7;
+  --text-espresso: #3E2C30;
+  --text-muted: #7D676B;
+
+  /* Status Colors */
+  --status-success-bg: #E8F5EC;
+  --status-success-text: #276749;
+  --status-warning-bg: #FEF5E7;
+  --status-warning-text: #9C6B19;
+  --status-danger-bg: #FDECEC;
+  --status-danger-text: #A53030;
+  --status-info-bg: #EEF4FB;
+  --status-info-text: #2C5282;
+}
+
+@theme inline {
+  --color-ivory: var(--bg-ivory);
+  --color-blush: var(--bg-blush);
+  --color-rose: var(--brand-rose);
+  --color-rose-hover: var(--brand-rose-hover);
+  --color-ballet: var(--surface-ballet);
+  --color-oatmeal: var(--border-oatmeal);
+  --color-espresso: var(--text-espresso);
+  --color-muted: var(--text-muted);
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-espresso);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+.font-editorial {
+  font-family: var(--font-serif);
+}
